@@ -50,7 +50,15 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* The page background behind everything is ink, so the area past the footer
+   (e.g. under Safari's toolbar) continues the footer instead of showing white.
+   Overscroll is disabled so the top doesn't flash ink when pulling down. */
+html {
+  background: var(--ink);
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -128,7 +136,7 @@ main > :first-child { margin-top: calc(-1 * var(--r)); }
 .seg--events  { padding: calc(var(--sp) + var(--r)) 0 calc(var(--sp) + var(--r)); }
 .seg--team    { border-radius: var(--r); padding: var(--sp-lg) 0; }
 .seg--funding { padding: calc(var(--sp-sm) + var(--r)) 0 calc(var(--sp-sm) + var(--r)); }
-.seg--footer  { border-radius: var(--r) var(--r) 0 0; margin-top: calc(-1 * var(--r)); padding: 96px 0 64px; }
+.seg--footer  { border-radius: var(--r) var(--r) 0 0; margin-top: calc(-1 * var(--r)); padding: 96px 0 calc(64px + env(safe-area-inset-bottom)); }
 
 /* ---------- Type ---------- */
 .label,
@@ -748,7 +756,7 @@ main > :first-child { margin-top: calc(-1 * var(--r)); }
   .funding__logo img { width: 200px; }
   .funding__text { font-size: 17px; }
 
-  .seg--footer { padding: 64px 0 40px; }
+  .seg--footer { padding: 64px 0 calc(40px + env(safe-area-inset-bottom)); }
   .footer { gap: 36px; }
   .footer__links { letter-spacing: .1em; }
 
